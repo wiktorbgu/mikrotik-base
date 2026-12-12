@@ -14,15 +14,15 @@ ARG TARGETPLATFORM \
 RUN case "$TARGETPLATFORM" in \
         "linux/arm/v5") \
             apt update && \
-            apt install -y bash iptables iputils-ping traceroute procps && \
+            apt install -y bash iptables iputils-ping traceroute procps tini tzdata && \
             apt autoremove -y && \
             apt clean -y && \
             rm -rf /var/cache/apt/archives /var/lib/apt/lists/* ;; \
         linux/arm/v7) \
-            apk add --no-cache iptables iptables-legacy && \
+            apk add --no-cache tini tzdata iptables iptables-legacy && \
             rm -vrf /var/cache/apk/* ;; \
         linux/amd64 | linux/arm64) \
-            apk add --no-cache nftables && \
+            apk add --no-cache tini tzdata nftables && \
             rm -vrf /var/cache/apk/* ;; \
         *) echo "Unsupported platform: $TARGETPLATFORM" && exit 1 ;; \
     esac && \
